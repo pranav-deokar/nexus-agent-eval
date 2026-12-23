@@ -1,0 +1,13 @@
+# docker compose up --build   (reads .env). Mounting the Docker socket gives this container control of
+# the host Docker daemon; it is needed to start sandboxes. Run it on your own machine only.
+services:
+  nexus:
+    build: .
+    ports: ["8787:8787"]
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      NEXUS_DB_PATH: /app/data/nexus.db
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock
